@@ -74,6 +74,46 @@
         color: var(--lamp);
         font-weight: 600;
       }
+      .topbar-end {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+      }
+      .lang-switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.1rem;
+        flex-shrink: 0;
+        padding: 0.35rem 0.6rem;
+        font-size: 0.8rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(244, 239, 231, 0.08);
+      }
+      .lang-switch-sep {
+        color: rgba(244, 239, 231, 0.35);
+        user-select: none;
+      }
+      .lang-switch-btn {
+        border: 0;
+        background: transparent;
+        color: rgba(244, 239, 231, 0.55);
+        cursor: pointer;
+        padding: 0.2rem 0.35rem;
+        font: inherit;
+        line-height: 1;
+      }
+      .lang-switch-btn:hover,
+      .lang-switch-btn:focus-visible {
+        color: var(--ink);
+      }
+      .lang-switch-btn.is-active {
+        color: var(--ink);
+        font-weight: 600;
+      }
 
       .chooser {
         position: sticky;
@@ -510,44 +550,51 @@
       }
     </style>
   </head>
-  <body>
+  <body data-i18n-title="samples.meta.title">
     <div class="wrap">
       <div class="topbar">
         <a class="back" href="index.html">
           <span class="back-mark" aria-hidden="true">←</span>
           Adored Us
         </a>
-        <span class="topbar-note">Design samples</span>
+        <div class="topbar-end">
+          <span class="topbar-note" data-i18n="samples.topbar.note">Design samples</span>
+          <div class="lang-switch" role="group" data-i18n-aria="lang.label" aria-label="Language">
+            <button type="button" class="lang-switch-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+            <span class="lang-switch-sep" aria-hidden="true">/</span>
+            <button type="button" class="lang-switch-btn" data-lang="de" aria-pressed="false">DE</button>
+          </div>
+        </div>
       </div>
 
       <div class="chooser">
-        <div class="tabs" role="tablist" aria-label="Sample type">
+        <div class="tabs" role="tablist" data-i18n-aria="samples.tabs.label" aria-label="Sample type">
           <button class="tab" type="button" data-tab="website" role="tab" aria-selected="false">
             <span class="tab-kicker">01</span>
-            <span class="tab-label">Website</span>
-            <span class="tab-hint">Color & layout directions</span>
+            <span class="tab-label" data-i18n="samples.tab.website.label">Website</span>
+            <span class="tab-hint" data-i18n="samples.tab.website.hint">Color & layout directions</span>
           </button>
           <button class="tab" type="button" data-tab="logo" role="tab" aria-selected="false">
             <span class="tab-kicker">02</span>
-            <span class="tab-label">Logo</span>
-            <span class="tab-hint">Marks & wordmarks</span>
+            <span class="tab-label" data-i18n="samples.tab.logo.label">Logo</span>
+            <span class="tab-hint" data-i18n="samples.tab.logo.hint">Marks & wordmarks</span>
           </button>
           <button class="tab" type="button" data-tab="combo" role="tab" aria-selected="false">
             <span class="tab-kicker">03</span>
-            <span class="tab-label">Combinations</span>
-            <span class="tab-hint">Matched full sets</span>
+            <span class="tab-label" data-i18n="samples.tab.combo.label">Combinations</span>
+            <span class="tab-hint" data-i18n="samples.tab.combo.hint">Matched full sets</span>
           </button>
           <button class="tab" type="button" data-tab="live" role="tab" aria-selected="false">
             <span class="tab-kicker">04</span>
-            <span class="tab-label">Live colors</span>
-            <span class="tab-hint">Pick & preview live</span>
+            <span class="tab-label" data-i18n="samples.tab.live.label">Live colors</span>
+            <span class="tab-hint" data-i18n="samples.tab.live.hint">Pick & preview live</span>
           </button>
         </div>
       </div>
 
       <div class="empty is-visible" id="empty-state" aria-live="polite">
-        <strong>Choose a lane</strong>
-        Pick Website, Logo, Combinations, or Live colors.
+        <strong data-i18n="samples.empty.strong">Choose a lane</strong>
+        <span data-i18n="samples.empty.text"> Pick Website, Logo, Combinations, or Live colors.</span>
       </div>
 
       <!-- WEBSITE -->
@@ -559,8 +606,8 @@
           <div class="sample-slider-bar">
             <div class="sample-slider-dots" id="website-dots" role="tablist" aria-label="Website samples"></div>
             <div class="sample-slider-nav">
-              <button class="sample-nav-btn" type="button" data-prev aria-label="Previous sample">‹</button>
-              <button class="sample-nav-btn" type="button" data-next aria-label="Next sample">›</button>
+              <button class="sample-nav-btn" type="button" data-prev data-i18n-aria="samples.nav.prev" aria-label="Previous sample">‹</button>
+              <button class="sample-nav-btn" type="button" data-next data-i18n-aria="samples.nav.next" aria-label="Next sample">›</button>
             </div>
           </div>
         </div>
@@ -575,8 +622,8 @@
           <div class="sample-slider-bar">
             <div class="sample-slider-dots" id="logo-dots" role="tablist" aria-label="Logo samples"></div>
             <div class="sample-slider-nav">
-              <button class="sample-nav-btn" type="button" data-prev aria-label="Previous sample">‹</button>
-              <button class="sample-nav-btn" type="button" data-next aria-label="Next sample">›</button>
+              <button class="sample-nav-btn" type="button" data-prev data-i18n-aria="samples.nav.prev" aria-label="Previous sample">‹</button>
+              <button class="sample-nav-btn" type="button" data-next data-i18n-aria="samples.nav.next" aria-label="Next sample">›</button>
             </div>
           </div>
         </div>
@@ -591,8 +638,8 @@
           <div class="sample-slider-bar">
             <div class="sample-slider-dots" id="combo-dots" role="tablist" aria-label="Combination samples"></div>
             <div class="sample-slider-nav">
-              <button class="sample-nav-btn" type="button" data-prev aria-label="Previous sample">‹</button>
-              <button class="sample-nav-btn" type="button" data-next aria-label="Next sample">›</button>
+              <button class="sample-nav-btn" type="button" data-prev data-i18n-aria="samples.nav.prev" aria-label="Previous sample">‹</button>
+              <button class="sample-nav-btn" type="button" data-next data-i18n-aria="samples.nav.next" aria-label="Next sample">›</button>
             </div>
           </div>
         </div>
@@ -602,32 +649,32 @@
       <section id="panel-live" class="panel" role="tabpanel" hidden>
         <div class="live-studio">
           <div class="live-controls">
-            <h3>Live color palette</h3>
+            <h3 data-i18n="samples.live.palette">Live color palette</h3>
             <div class="color-row">
-              <label for="c-side">Sidebar / dark</label>
+              <label for="c-side" data-i18n="samples.live.side">Sidebar / dark</label>
               <input id="c-side" type="color" value="#1C2430" data-key="side" />
               <input id="t-side" type="text" value="#1C2430" data-key="side" />
             </div>
             <div class="color-row">
-              <label for="c-accent">Button / accent</label>
+              <label for="c-accent" data-i18n="samples.live.accent">Button / accent</label>
               <input id="c-accent" type="color" value="#C45C26" data-key="accent" />
               <input id="t-accent" type="text" value="#C45C26" data-key="accent" />
             </div>
             <div class="color-row">
-              <label for="c-main">Main background</label>
+              <label for="c-main" data-i18n="samples.live.main">Main background</label>
               <input id="c-main" type="color" value="#F0EBE2" data-key="main" />
               <input id="t-main" type="text" value="#F0EBE2" data-key="main" />
             </div>
             <div class="color-row">
-              <label for="c-text">Text</label>
+              <label for="c-text" data-i18n="samples.live.text">Text</label>
               <input id="c-text" type="color" value="#1C2430" data-key="text" />
               <input id="t-text" type="text" value="#1C2430" data-key="text" />
             </div>
             <div class="preset-row" id="preset-row"></div>
-            <button class="copy-palette" type="button" id="copy-palette">Copy palette hex codes</button>
+            <button class="copy-palette" type="button" id="copy-palette" data-i18n="samples.live.copy">Copy palette hex codes</button>
           </div>
           <div class="live-preview-wrap">
-            <h3>Live preview</h3>
+            <h3 data-i18n="samples.live.preview">Live preview</h3>
             <div class="live-preview" id="live-preview">
               <div class="side" id="live-side">
                 <div class="brand">Your Business</div>
@@ -665,6 +712,7 @@
     </div>
 
 
+    <script src="js/i18n.js?v=30"></script>
     <script>
       /* [id, title, desc, cssClass, swatches, live=[side, accent, main, text]] */
       const sites = [
@@ -983,13 +1031,17 @@
       document.getElementById("copy-palette").addEventListener("click", async () => {
         const text = `Sidebar: ${palette.side}\nAccent: ${palette.accent}\nMain: ${palette.main}\nText: ${palette.text}`;
         const btn = document.getElementById("copy-palette");
+        const lang = () => window.AdoredI18n?.getLang() || "en";
+        const tr = (key) => window.AdoredI18n?.t(lang(), key) || "";
         try {
           await navigator.clipboard.writeText(text);
-          btn.textContent = "Copied!";
+          btn.textContent = tr("samples.live.copied");
         } catch {
-          btn.textContent = "Copy failed — select manually";
+          btn.textContent = tr("samples.live.copy_fail");
         }
-        setTimeout(() => { btn.textContent = "Copy palette hex codes"; }, 1600);
+        setTimeout(() => {
+          btn.textContent = tr("samples.live.copy");
+        }, 1600);
       });
 
       applyLive();

@@ -129,9 +129,61 @@ p {
   -webkit-text-fill-color: #fff;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-left: auto;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 61;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  flex-shrink: 0;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(244, 239, 231, 0.08);
+}
+
+.lang-switch-sep {
+  color: rgba(244, 239, 231, 0.35);
+  user-select: none;
+}
+
+.lang-switch-btn {
+  border: 0;
+  background: transparent;
+  color: rgba(244, 239, 231, 0.55);
+  cursor: pointer;
+  padding: 0.2rem 0.35rem;
+  font: inherit;
+  line-height: 1;
+}
+
+.lang-switch-btn:hover,
+.lang-switch-btn:focus-visible {
+  color: var(--paper);
+}
+
+.lang-switch-btn.is-active {
+  color: var(--paper);
+  font-weight: 600;
+}
+
 .nav {
   display: flex;
   gap: 1.6rem;
+  margin-left: auto;
+  margin-right: 1rem;
 }
 
 .nav a {
@@ -1066,6 +1118,8 @@ p {
   }
 
   .nav {
+    margin-left: 0;
+    margin-right: 0;
     position: fixed;
     inset: 0;
     background: rgba(20, 17, 15, 0.96);
