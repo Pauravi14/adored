@@ -565,6 +565,17 @@ p {
   }
 }
 
+.rate-cards--single {
+  max-width: 36rem;
+  margin: 0 0 2rem;
+}
+
+@media (min-width: 700px) {
+  .rate-cards--single {
+    grid-template-columns: 1fr;
+  }
+}
+
 .rate-card {
   display: flex;
   flex-direction: column;
